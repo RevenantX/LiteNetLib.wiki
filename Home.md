@@ -4,30 +4,21 @@
 
 ### Server
 ```csharp
-NetServer server = new NetServer(2 /* maximum clients */, "SomeConnectionKey");
+EventBasedNetListener listener = new EventBasedNetListener();
+NetServer server = new NetServer(listener, 2 /* maximum clients */, "SomeConnectionKey");
 server.Start(9050 /* port */);
+
+listener.PeerConnectedEvent += peer =>
+{
+    Console.WriteLine("We got connection: {0}", peer.EndPoint); // Show peer ip
+    NetDataWriter writer = new NetDataWriter();                 // Create writer class
+    writer.Put("Hello client!");                                // Put some string
+    peer.Send(writer, SendOptions.ReliableOrdered);             // Send with reliability
+};
 
 while (!Console.KeyAvailable)
 {
-    NetEvent evt;
-    while ((evt = server.GetNextEvent()) != null)
-    {
-        // process event here
-        if(evt.Type == NetEventType.Connect)
-        {
-            // Show peer ip
-            Console.WriteLine("We got connection: {0}", evt.RemoteEndPoint);
-            // Create writer class
-            NetDataWriter writer = new NetDataWriter();
-            // Put some string
-            writer.Put("Hello client!");
-            // Send with reliability
-            evt.Peer.Send(writer, SendOptions.ReliableOrdered);
-        }
-
-        // then recycle event for high performane
-        server.Recycle(evt);
-    }
+    server.PollEvents();
     Thread.Sleep(15);
 }
 
@@ -35,24 +26,18 @@ server.Stop();
 ```
 ### Client
 ```csharp
-NetClient client = new NetClient();
+EventBasedNetListener listener = new EventBasedNetListener();
+NetClient client = new NetClient(listener);
 client.Start();
 client.Connect("localhost" /* host ip or name */, 9050 /* port */, "SomeConnectionKey");
+listener.NetworkReceiveEvent += (fromPeer, dataReader) =>
+{
+    Console.WriteLine("We got: {0}", dataReader.GetString(100 /* max length of string */);
+};
 
 while (!Console.KeyAvailable)
 {
-    NetEvent evt;
-    while ((evt = client.GetNextEvent()) != null)
-    {
-        // process event here
-        if(evt.Type == NetEventType.Receive)
-        {
-            Console.WriteLine("We got: {0}", evt.DataReader.GetString(100 /* max length of string */);
-        }
-        
-        // then recycle event for high performane
-        client.Recycle(evt);
-    }
+    client.PollEvents();
     Thread.Sleep(15);
 }
 
