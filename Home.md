@@ -5,7 +5,7 @@
 ### Server
 ```csharp
 EventBasedNetListener listener = new EventBasedNetListener();
-NetServer server = new NetServer(listener, 2 /* maximum clients */, "SomeConnectionKey");
+NetManager server = new NetManager(listener, 2 /* maximum clients */, "SomeConnectionKey");
 server.Start(9050 /* port */);
 
 listener.PeerConnectedEvent += peer =>
@@ -27,7 +27,7 @@ server.Stop();
 ### Client
 ```csharp
 EventBasedNetListener listener = new EventBasedNetListener();
-NetClient client = new NetClient(listener);
+NetManager client = new NetManager(listener);
 client.Start();
 client.Connect("localhost" /* host ip or name */, 9050 /* port */, "SomeConnectionKey");
 listener.NetworkReceiveEvent += (fromPeer, dataReader) =>
