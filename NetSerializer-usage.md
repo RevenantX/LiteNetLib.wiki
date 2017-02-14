@@ -25,7 +25,7 @@ struct SamplePacket
 ### Nested structs or classes
 It does not supports nested structs or classes.<br>
 But you can register custom type processor.<br>
-That usefull for game engine types such Vector3 and Quaternion (in Unity3d).
+That usefull for game engine types such as Vector3 and Quaternion (in Unity3d).
 ```csharp
 //Your packet that will be sent over network
 struct SamplePacket
