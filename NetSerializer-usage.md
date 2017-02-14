@@ -50,7 +50,7 @@ struct SomeMyType
 netSerializer = new NetSerializer();
 netSerializer.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
 ```
-# Usage example
+# Usage example (for full example look at source [SerializerTest](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs))
 ```csharp
 //First side
 class SomeClientListener
