@@ -1,5 +1,6 @@
 **NetSerializer** - fast specialized for network purposes serializer.<br>
-It supports only **structs** with public properties with "get" and "set" methods.
+It supports only **structs** with public properties with "get" and "set" methods.<br>
+Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other struct fields will be as is in resulting packet.
 ### Packet Example:
 ```csharp
 struct SamplePacket
