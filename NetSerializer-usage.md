@@ -1,0 +1,95 @@
+**NetSerializer** - fast specialized for network purposes serializer.<br>
+It supports only **structs** with public properties with "get" and "set" methods.
+### Packet Example:
+```csharp
+struct SamplePacket
+{
+    public string SomeString { get; set; }
+    public float SomeFloat { get; set; }
+    public int[] SomeIntArray { get; set; }
+}
+```
+### Supported property types:
+```csharp
+byte sbyte short ushort int uint long ulong float double bool string
+byte[] short[] ushort[] int[] uint[] long[] ulong[] float[] double[] bool[] string[] 
+```
+### Nested structs or classes
+It does not supports nested structs or classes.<br>
+But you can register custom type processor.<br>
+That usefull for game engine types such Vector3 and Quaternion (in Unity3d).
+```csharp
+//Your packet that will be sent over network
+struct SamplePacket
+{
+    public MyType SomeMyType { get; set; }
+    public MyType[] SomeMyTypes { get; set; } //Arrays supported too
+}
+
+//Some custom type
+struct SomeMyType
+{
+    public int Value1;
+    public string Value2;
+
+    public static void Serialize(NetDataWriter writer, SomeMyType mytype)
+    {
+        writer.Put(mytype.Value1);
+        writer.Put(mytype.Value2);
+    }
+
+    public static SomeMyType Deserialize(NetDataReader reader)
+    {
+        SomeMyType res = new SomeMyType();
+        res.Value1 = reader.GetInt();
+        res.Value2 = reader.GetString();
+        return res;
+    }
+}
+...
+netSerializer = new NetSerializer();
+netSerializer.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
+```
+# Usage example
+```csharp
+//First side
+class SomeClientListener
+{
+   private readonly NetSerializer _netSerializer = new NetSerializer();
+...
+   public void OnPeerConnected(NetPeer peer)
+   {
+       SamplePacket sp = new SamplePacket
+       {
+           SomeFloat = 3.42f,
+           SomeIntArray = new[] {6, 5, 4},
+           SomeString = "Test String",
+       }
+       peer.Send(_serializer.Serialize(sp), SendOptions.ReliableOrdered);
+   }
+}
+
+//Other side 
+class SomeServerListener
+{
+    private readonly NetSerializer _netSerializer;
+
+    public SomeServerListener()
+    {
+        _netSerializer = new NetSerializer();
+        //Subscribe to packet receiving
+        _netSerializer.Subscribe<SamplePacket>(OnSamplePacketReceived);
+    }
+
+    private void OnSamplePacketReceived(SamplePacket samplePacket)
+    {
+        Console.WriteLine("[Server] ReceivedPacket:\n" + samplePacket.SomeString);
+    }
+...
+    public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
+    {
+        Console.WriteLine("[Server] received data. Processing...");
+        _netSerializer.ReadAllPackets(reader);
+    }
+}
+```
