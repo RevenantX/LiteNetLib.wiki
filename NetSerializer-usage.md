@@ -31,7 +31,9 @@ That usefull for game engine types such as Vector3 and Quaternion (in Unity3d).
 struct SamplePacket
 {
     public MyType SomeMyType { get; set; }
-    public MyType[] SomeMyTypes { get; set; } //Arrays supported too
+
+    //Arrays of custom types supported too
+    public MyType[] SomeMyTypes { get; set; } 
 }
 
 //Some custom type
