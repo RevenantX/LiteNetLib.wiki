@@ -1,6 +1,18 @@
 **NetSerializer** - fast specialized for network purposes serializer.<br>
 It supports only **structs** with public properties with "get" and "set" methods.<br>
 Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other struct fields will be as is in resulting packet.
+### Supported property types:
+```csharp
+byte sbyte short ushort int uint long ulong float double bool string
+byte[] short[] ushort[] int[] uint[] long[] ulong[] float[] double[] bool[] string[] 
+```
+### Serialization speed comparsion:
+```
+Serialization 100_000 times of simple structure from [example](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs):
+BinaryFormatter: 1174ms
+NetSerializer: 160ms
+Call NetDataWriter.Put by hands: 60ms
+```
 ### Packet Example:
 ```csharp
 struct SamplePacket
@@ -9,11 +21,6 @@ struct SamplePacket
     public float SomeFloat { get; set; }
     public int[] SomeIntArray { get; set; }
 }
-```
-### Supported property types:
-```csharp
-byte sbyte short ushort int uint long ulong float double bool string
-byte[] short[] ushort[] int[] uint[] long[] ulong[] float[] double[] bool[] string[] 
 ```
 ### Nested structs or classes
 It does not supports nested structs or classes.<br>
