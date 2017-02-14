@@ -85,7 +85,7 @@ class SomeServerListener
     {
         Console.WriteLine("[Server] ReceivedPacket:\n" + samplePacket.SomeString);
     }
-...
+
     public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
     {
         Console.WriteLine("[Server] received data. Processing...");
