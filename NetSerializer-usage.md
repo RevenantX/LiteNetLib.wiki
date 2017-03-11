@@ -1,5 +1,5 @@
 **NetSerializer** - fast specialized for network purposes serializer.<br>
-It supports only **structs** with public properties with "get" and "set" methods.<br>
+It supports only **classes** with public properties with "get" and "set" methods.<br>
 Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other struct fields will be as is in resulting packet.
 ### Supported property types
 ```csharp
@@ -15,7 +15,7 @@ Call NetDataWriter.Put by hands: 60ms
 ```
 ### Packet Example
 ```csharp
-struct SamplePacket
+class SamplePacket
 {
     public string SomeString { get; set; }
     public float SomeFloat { get; set; }
@@ -28,7 +28,7 @@ But you can register custom type processor.<br>
 That usefull for game engine types such as Vector3 and Quaternion (in Unity3d).
 ```csharp
 //Your packet that will be sent over network
-struct SamplePacket
+class SamplePacket
 {
     public MyType SomeMyType { get; set; }
 
@@ -99,7 +99,7 @@ class SomeServerListener
     public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
     {
         Console.WriteLine("[Server] received data. Processing...");
-        _netSerializer.ReadAllPackets(reader);
+        _netSerializer.ReadAllPackets(reader, true);
     }
 }
 ```
