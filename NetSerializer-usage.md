@@ -1,6 +1,6 @@
 **NetSerializer** - fast specialized for network purposes serializer.<br>
 It supports only **classes** with public properties with "get" and "set" methods.<br>
-Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other struct fields will be as is in resulting packet.
+Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other class fields will be as is in resulting packet.
 ### Supported property types
 ```csharp
 byte sbyte short ushort int uint long ulong float double bool string
