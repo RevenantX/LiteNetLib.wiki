@@ -88,10 +88,10 @@ class SomeServerListener
     {
         _netSerializer = new NetSerializer();
         //Subscribe to packet receiving
-        _netSerializer.Subscribe<SamplePacket>(OnSamplePacketReceived);
+        _netSerializer.SubscribeReusable<SamplePacket, NetPeer>(OnSamplePacketReceived);
     }
 
-    private void OnSamplePacketReceived(SamplePacket samplePacket)
+    private void OnSamplePacketReceived(SamplePacket samplePacket, NetPeer peer)
     {
         Console.WriteLine("[Server] ReceivedPacket:\n" + samplePacket.SomeString);
     }
@@ -99,7 +99,7 @@ class SomeServerListener
     public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
     {
         Console.WriteLine("[Server] received data. Processing...");
-        _netSerializer.ReadAllPackets(reader, true);
+        _netSerializer.ReadAllPackets(reader, peer);
     }
 }
 ```
