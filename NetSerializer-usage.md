@@ -36,7 +36,7 @@ class SamplePacket
     public MyType[] SomeMyTypes { get; set; } 
 }
 
-//Some custom type
+//Some custom type (variant 1)
 struct SomeMyType
 {
     public int Value1;
@@ -59,6 +59,35 @@ struct SomeMyType
 ...
 netSerializer = new NetSerializer();
 netSerializer.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
+```
+Another variant you can implement INetSerializable interface:
+```csharp
+//Some custom type (variant 2)
+struct SomeMyType : INetSerializable
+{
+    public int Value1;
+    public string Value2;
+
+    public void Serialize(NetDataWriter writer)
+    {
+        writer.Put(Value1);
+        writer.Put(Value2);
+    }
+
+    public void Deserialize(NetDataReader reader)
+    {
+        Value1 = reader.GetInt();
+        Value2 = reader.GetString();
+    }
+}
+...
+netSerializer = new NetSerializer();
+netSerializer.RegisterCustomType<SomeMyType>();
+```
+Or if you want use class instead of struct (and implement INetSerializable interface)
+you must provide constructor:
+```csharp
+netSerializer.RegisterCustomType<T>(() => { return new SomeMyType(); });
 ```
 # Usage example (for full example look at source [SerializerTest](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs))
 ```csharp
