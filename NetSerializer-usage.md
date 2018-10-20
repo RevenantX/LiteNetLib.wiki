@@ -57,8 +57,8 @@ struct SomeMyType
     }
 }
 ...
-netSerializer = new NetSerializer();
-netSerializer.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
+netPacketProcessor = new NetPacketProcessor();
+netPacketProcessor.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
 ```
 Another variant you can implement INetSerializable interface:
 ```csharp
@@ -81,20 +81,20 @@ struct SomeMyType : INetSerializable
     }
 }
 ...
-netSerializer = new NetSerializer();
-netSerializer.RegisterCustomType<SomeMyType>();
+netPacketProcessor = new NetPacketProcessor();
+netPacketProcessor.RegisterCustomType<SomeMyType>();
 ```
 Or if you want use class instead of struct (and implement INetSerializable interface)
 you must provide constructor:
 ```csharp
-netSerializer.RegisterCustomType<T>(() => { return new SomeMyType(); });
+netPacketProcessor.RegisterCustomType<T>(() => { return new SomeMyType(); });
 ```
 # Usage example (for full example look at source [SerializerTest](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs))
 ```csharp
 //First side
 class SomeClientListener
 {
-   private readonly NetSerializer _netSerializer = new NetSerializer();
+   private readonly NetPacketProcessor _netPacketProcessor = new NetPacketProcessor();
 ...
    public void OnPeerConnected(NetPeer peer)
    {
@@ -104,20 +104,20 @@ class SomeClientListener
            SomeIntArray = new[] {6, 5, 4},
            SomeString = "Test String",
        }
-       peer.Send(_serializer.Serialize(sp), SendOptions.ReliableOrdered);
+       peer.Send(_netPacketProcessor.Write(sp), DeliveryMethod.ReliableOrdered);
+       //or you can use _netPacketProcessor.Send(peer, sp, DeliveryMethod.ReliableOrdered);
    }
 }
 
 //Other side 
 class SomeServerListener
 {
-    private readonly NetSerializer _netSerializer;
+    private readonly NetPacketProcessor _netPacketProcessor = new NetPacketProcessor();
 
     public SomeServerListener()
     {
-        _netSerializer = new NetSerializer();
         //Subscribe to packet receiving
-        _netSerializer.SubscribeReusable<SamplePacket, NetPeer>(OnSamplePacketReceived);
+        _netPacketProcessor.SubscribeReusable<SamplePacket, NetPeer>(OnSamplePacketReceived);
     }
 
     private void OnSamplePacketReceived(SamplePacket samplePacket, NetPeer peer)
@@ -128,7 +128,7 @@ class SomeServerListener
     public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
     {
         Console.WriteLine("[Server] received data. Processing...");
-        _netSerializer.ReadAllPackets(reader, peer);
+        _netPacketProcessor.ReadAllPackets(reader, peer);
     }
 }
 ```
