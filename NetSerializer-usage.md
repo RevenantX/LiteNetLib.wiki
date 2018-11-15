@@ -37,7 +37,7 @@ class SamplePacket
 }
 
 //Some custom type (variant 1)
-struct SomeMyType
+struct MyType
 {
     public int Value1;
     public string Value2;
@@ -48,9 +48,9 @@ struct SomeMyType
         writer.Put(mytype.Value2);
     }
 
-    public static SomeMyType Deserialize(NetDataReader reader)
+    public static MyType Deserialize(NetDataReader reader)
     {
-        SomeMyType res = new SomeMyType();
+        MyType res = new SomeMyType();
         res.Value1 = reader.GetInt();
         res.Value2 = reader.GetString();
         return res;
