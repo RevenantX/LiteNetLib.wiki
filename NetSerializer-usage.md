@@ -50,7 +50,7 @@ struct MyType
 
     public static MyType Deserialize(NetDataReader reader)
     {
-        MyType res = new SomeMyType();
+        MyType res = new MyType();
         res.Value1 = reader.GetInt();
         res.Value2 = reader.GetString();
         return res;
@@ -58,7 +58,7 @@ struct MyType
 }
 ...
 netPacketProcessor = new NetPacketProcessor();
-netPacketProcessor.RegisterCustomType( SomeMyType.Serialize, SomeMyType.Deserialize );
+netPacketProcessor.RegisterCustomType( MyType.Serialize, MyType.Deserialize );
 ```
 Another variant you can implement INetSerializable interface:
 ```csharp
