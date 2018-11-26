@@ -92,7 +92,7 @@ netPacketProcessor.RegisterCustomType<T>(() => { return new SomeMyType(); });
 # Usage example (for full example look at source [SerializerTest](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs))
 ```csharp
 //First side
-class SomeClientListener
+class SomeClientListener : INetEventListener
 {
    private readonly NetPacketProcessor _netPacketProcessor = new NetPacketProcessor();
 ...
@@ -110,7 +110,7 @@ class SomeClientListener
 }
 
 //Other side 
-class SomeServerListener
+class SomeServerListener : INetEventListener
 {
     private readonly NetPacketProcessor _netPacketProcessor = new NetPacketProcessor();
 
