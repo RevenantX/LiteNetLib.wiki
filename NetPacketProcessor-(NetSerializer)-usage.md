@@ -1,6 +1,6 @@
-**NetSerializer** - fast specialized for network purposes serializer.<br>
+**NetPacketProcessor** - fast specialized for network purposes serializer.<br>
 It supports only **classes** with public properties with "get" and "set" methods.<br>
-Serializer adds some overhead in size: 64 bit hash of struct name (8 bytes). All other class fields will be as is in resulting packet.
+Serializer adds some overhead in size: 64 bit hash of class name and namespace (8 bytes). All other class fields will be as is in resulting packet.
 ### Supported property types
 ```csharp
 byte sbyte short ushort int uint long ulong float double bool string
@@ -125,7 +125,7 @@ class SomeServerListener : INetEventListener
         Console.WriteLine("[Server] ReceivedPacket:\n" + samplePacket.SomeString);
     }
 
-    public void OnNetworkReceive(NetPeer peer, NetDataReader reader)
+    public void OnNetworkReceive(NetPeer peer, NetPacketReader reader, DeliveryMethod deliveryMethod)
     {
         Console.WriteLine("[Server] received data. Processing...");
         _netPacketProcessor.ReadAllPackets(reader, peer);
