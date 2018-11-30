@@ -58,7 +58,7 @@ struct MyType
 }
 ...
 netPacketProcessor = new NetPacketProcessor();
-netPacketProcessor.RegisterCustomType( MyType.Serialize, MyType.Deserialize );
+netPacketProcessor.RegisterNestedType( MyType.Serialize, MyType.Deserialize );
 ```
 Another variant you can implement INetSerializable interface:
 ```csharp
@@ -82,7 +82,7 @@ struct SomeMyType : INetSerializable
 }
 ...
 netPacketProcessor = new NetPacketProcessor();
-netPacketProcessor.RegisterCustomType<SomeMyType>();
+netPacketProcessor.RegisterNestedType<SomeMyType>();
 ```
 Or if you want use class instead of struct (and implement INetSerializable interface)
 you must provide constructor:
