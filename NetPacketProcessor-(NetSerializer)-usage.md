@@ -87,9 +87,9 @@ netPacketProcessor.RegisterNestedType<SomeMyType>();
 Or if you want use class instead of struct (and implement INetSerializable interface)
 you must provide constructor:
 ```csharp
-netPacketProcessor.RegisterNestedType<T>(() => { return new SomeMyType(); });
+netPacketProcessor.RegisterNestedType<SomeMyType>(() => { return new SomeMyType(); });
 ```
-# Usage example (for full example look at source [SerializerTest](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs))
+# Usage example (for full example look at source [SerializerBenchmark](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerBenchmark.cs))
 ```csharp
 //First side
 class SomeClientListener : INetEventListener
