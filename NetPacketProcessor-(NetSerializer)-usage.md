@@ -7,7 +7,7 @@ byte sbyte short ushort int uint long ulong float double bool string
 byte[] short[] ushort[] int[] uint[] long[] ulong[] float[] double[] bool[] string[] 
 ```
 ### Serialization speed comparsion
-Serialization 100_000 times of simple structure from [example](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerTest.cs):
+Serialization 100_000 times of simple structure from [example](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerBenchmark.cs):
 ```
 BinaryFormatter: 1174ms
 NetSerializer: 160ms
