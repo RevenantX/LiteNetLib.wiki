@@ -3,15 +3,16 @@ It supports only **classes** with public properties with "get" and "set" methods
 Serializer adds some overhead in size: 64 bit hash of class name and namespace (8 bytes). All other class fields will be as is in resulting packet.
 ### Supported property types
 ```csharp
-byte sbyte short ushort int uint long ulong float double bool string
+byte sbyte short ushort int uint long ulong float double bool string char IPEndPoint
 byte[] short[] ushort[] int[] uint[] long[] ulong[] float[] double[] bool[] string[] 
 ```
 ### Serialization speed comparsion
 Serialization 100_000 times of simple structure from [example](https://github.com/RevenantX/LiteNetLib/blob/master/LibSample/SerializerBenchmark.cs):
 ```
-BinaryFormatter: 1174ms
-NetSerializer: 160ms
-Call NetDataWriter.Put by hands: 60ms
+BinaryFormatter time: 3418 ms
+NetSerializer first run time: 127 ms
+NetSerializer second run time: 99 ms
+DataWriter (raw put method calls) time: 24 ms
 ```
 ### Packet Example
 ```csharp
