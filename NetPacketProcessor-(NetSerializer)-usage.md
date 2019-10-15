@@ -1,5 +1,5 @@
 **NetPacketProcessor** - fast specialized for network purposes serializer.<br>
-It supports only **classes** with public properties with "get" and "set" methods.<br>
+It supports **classes** with **public properties with "get" and "set"** methods or **classes/structs with implemented `INetSerializable`**.<br>
 Serializer adds some overhead in size: 64 bit hash of class name and namespace (8 bytes). All other class fields will be as is in resulting packet.
 ### Supported property types
 ```csharp
@@ -85,7 +85,7 @@ struct SomeMyType : INetSerializable
 netPacketProcessor = new NetPacketProcessor();
 netPacketProcessor.RegisterNestedType<SomeMyType>();
 ```
-Or if you want use class instead of struct (and implement INetSerializable interface)
+Or if you want use struct instead of class (and implement INetSerializable interface)
 you must provide constructor:
 ```csharp
 netPacketProcessor.RegisterNestedType<SomeMyType>(() => { return new SomeMyType(); });
